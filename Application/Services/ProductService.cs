@@ -1,12 +1,17 @@
 using Application.DTOs;
 using Application.Interfaces;
 using Application.Mappings;
+using Application.Validators;
 using Domain.Entities;
 using Domain.Exceptions;
+using FluentValidation;
 
 namespace Application.Services;
 
-public sealed class ProductService(IProductRepository repository) : IProductService
+public sealed class ProductService(
+    IProductRepository repository,
+    IValidator<CreateProductDto> createValidator,
+    IValidator<UpdateProductDto> updateValidator) : IProductService
 {
     public async Task<ProductDto> GetByIdAsync(int id, CancellationToken cancellationToken = default)
     {
@@ -23,6 +28,10 @@ public sealed class ProductService(IProductRepository repository) : IProductServ
 
     public async Task<ProductDto> CreateAsync(CreateProductDto dto, CancellationToken cancellationToken = default)
     {
+        var validationResult = await createValidator.ValidateAsync(dto, cancellationToken);
+        if (!validationResult.IsValid)
+            throw validationResult.ToDomainException();
+
         var product = dto.ToEntity();
 
         product.Id = await repository.AddAsync(product, cancellationToken);
@@ -31,6 +40,10 @@ public sealed class ProductService(IProductRepository repository) : IProductServ
 
     public async Task UpdateAsync(int id, UpdateProductDto dto, CancellationToken cancellationToken = default)
     {
+        var validationResult = await updateValidator.ValidateAsync(dto, cancellationToken);
+        if (!validationResult.IsValid)
+            throw validationResult.ToDomainException();
+
         var product = await repository.GetByIdAsync(id, cancellationToken)
             ?? throw new NotFoundException(nameof(Product), id);
 

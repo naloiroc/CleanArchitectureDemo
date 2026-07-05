@@ -17,7 +17,16 @@ public class Program
         builder.Services.AddAuthorization();
 
         // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-        builder.Services.AddOpenApi();
+        builder.Services.AddOpenApi(options =>
+        {
+            options.AddDocumentTransformer((document, _, _) =>
+            {
+                document.Info.Title = "Clean Architecture Demo API";
+                document.Info.Version = "v1";
+                document.Info.Description = "Sample Web API built with Clean Architecture, Dapper, and FluentValidation.";
+                return Task.CompletedTask;
+            });
+        });
 
         builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
         builder.Services.AddProblemDetails();
