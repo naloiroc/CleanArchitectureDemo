@@ -1,5 +1,5 @@
-using Application.DTOs;
-using Application.Interfaces;
+using Application.DTOs.Product;
+using Application.Interfaces.Services;
 using Microsoft.AspNetCore.Mvc;
 
 namespace WebApi.Controllers;
@@ -42,7 +42,7 @@ public sealed class ProductsController(IProductService productService) : Control
     /// <param name="dto">The updated product data.</param>
     /// <param name="cancellationToken"></param>
     [HttpPut("{id:int}")]
-    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status404NotFound)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status422UnprocessableEntity)]
     public async Task<IActionResult> Update(int id, UpdateProductDto dto, CancellationToken cancellationToken)
@@ -55,7 +55,7 @@ public sealed class ProductsController(IProductService productService) : Control
     /// <param name="id">The product id.</param>
     /// <param name="cancellationToken"></param>
     [HttpDelete("{id:int}")]
-    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Delete(int id, CancellationToken cancellationToken)
     {

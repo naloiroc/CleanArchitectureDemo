@@ -1,6 +1,6 @@
-using Application.DTOs;
+using Application.DTOs.Product;
 
-namespace Application.Interfaces;
+namespace Application.Interfaces.Services;
 
 public interface IProductService
 {

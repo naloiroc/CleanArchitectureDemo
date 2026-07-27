@@ -1,5 +1,5 @@
 using System.Data;
-using Application.Interfaces;
+using Application.Interfaces.Repositories;
 using Application.Persistence;
 using Dapper;
 using Domain.Entities;

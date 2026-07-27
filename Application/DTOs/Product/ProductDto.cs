@@ -1,4 +1,4 @@
-namespace Application.DTOs;
+namespace Application.DTOs.Product;
 
 /// <summary>Represents a product returned by the API.</summary>
 /// <param name="Id">The product's unique identifier.</param>

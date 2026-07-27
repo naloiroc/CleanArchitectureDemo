@@ -1,4 +1,4 @@
-namespace Application.DTOs;
+namespace Application.DTOs.Product;
 
 /// <summary>Payload for updating an existing product.</summary>
 /// <param name="Name">The product's display name.</param>

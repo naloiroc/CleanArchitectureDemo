@@ -9,13 +9,7 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <Folder Include="ApiClients\" />
-      <Folder Include="Common\" />
-      <Folder Include="DTOs\" />
-      <Folder Include="Interfaces\" />
-      <Folder Include="Mappings\" />
-      <Folder Include="Services\" />
-      <Folder Include="Validators\" />
+      <Folder Include="Interfaces\ExternalServices\" />
     </ItemGroup>
 
     <ItemGroup>

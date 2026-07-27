@@ -1,7 +1,7 @@
-using Application.DTOs;
+using Application.DTOs.Product;
 using FluentValidation;
 
-namespace Application.Validators;
+namespace Application.Validators.Product;
 
 public sealed class CreateProductDtoValidator : AbstractValidator<CreateProductDto>
 {

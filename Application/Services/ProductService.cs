@@ -1,5 +1,6 @@
-using Application.DTOs;
-using Application.Interfaces;
+using Application.DTOs.Product;
+using Application.Interfaces.Repositories;
+using Application.Interfaces.Services;
 using Application.Mappings;
 using Application.Validators;
 using Domain.Entities;
@@ -30,7 +31,7 @@ public sealed class ProductService(
     {
         var validationResult = await createValidator.ValidateAsync(dto, cancellationToken);
         if (!validationResult.IsValid)
-            throw validationResult.ToDomainException();
+            throw new ValidationException(validationResult.Errors);
 
         var product = dto.ToEntity();
 
@@ -42,8 +43,8 @@ public sealed class ProductService(
     {
         var validationResult = await updateValidator.ValidateAsync(dto, cancellationToken);
         if (!validationResult.IsValid)
-            throw validationResult.ToDomainException();
-
+            throw new ValidationException(validationResult.Errors);
+        
         var product = await repository.GetByIdAsync(id, cancellationToken)
             ?? throw new NotFoundException(nameof(Product), id);
 
